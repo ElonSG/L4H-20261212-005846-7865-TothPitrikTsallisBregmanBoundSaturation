@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is admitted and both states then coincide. Semidefiniteness allows kernels, so pure states and singular mixed states are admitted.",
+      "clause": "density-domain",
+      "conclusion": "Every pair satisfying these predicates is subject to the ensuing equality characterization with the same finite complex dimension on both sides.",
+      "definitions": "The vector and matrix types are the complex coordinate space and its square matrices. A density matrix is positive semidefinite with unit trace.",
+      "dependencies": "The finite coordinate types, positive semidefiniteness, trace, and complex conjugation are standard Mathlib objects.",
+      "hypotheses": "Density is assumed for each matrix separately. Positive dimension, positive semidefiniteness and unit trace are the only state-domain restrictions.",
+      "nonvacuity": "A unit coordinate vector in each positive dimension gives a positive semidefinite trace-one projector and hence an admissible state.",
+      "quantifiers": "The outer quantifier ranges over every positive natural dimension. The final pair binder ranges over all two matrices of that dimension.",
+      "scope_and_credit": "Section Three uses density matrices with common marginal dimension in equations eighteen and nineteen. The authors supply the state setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues give zero at the positive exponents used here. Repeated eigenvalues allow any orthonormal basis in their eigenspace.",
+      "clause": "spectral-powers",
+      "conclusion": "The output matrix is the functional calculus power, whose value agrees under different spectral decompositions because each power is scalar on every eigenspace.",
+      "definitions": "The spectral relation expresses input and output as sums of the same rank-one projectors with coefficients respectively the eigenvalues and their real powers.",
+      "dependencies": "The relation uses the finite spectral theorem for its mathematical interpretation and Mathlib real powers for the scalar convention.",
+      "hypotheses": "Eigenvalues are nonnegative. The exponents used by the divergence are the admissible index and that index minus one, both strictly positive.",
+      "nonvacuity": "A finite-dimensional Hermitian positive semidefinite matrix admits an orthonormal eigenbasis and nonnegative eigenvalues, so these witnesses exist.",
+      "quantifiers": "Any admissible matrix power is represented by some orthonormal eigenbasis indexed by the ambient dimension with real eigenvalues.",
+      "scope_and_credit": "The matrix powers occur in equation one hundred forty-two. The frozen implementation makes their action on singular states explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint two is included and the endpoint one is open. Zero eigenvalues cause no division or negative powers in the three spectral terms.",
+      "clause": "normalized-tsallis",
+      "conclusion": "The resulting scalar is the normalized Tsallis Bregman divergence. The mixed term uses the first state times the power of the second state and preserves the source order.",
+      "definitions": "The trace of the first state power is divided by the index. The trace of the second state power has coefficient the index minus one divided by the index. The mixed trace is subtracted.",
+      "dependencies": "Equation one hundred thirty-nine defines the Bregman divergence. Multiplying the expression in equation one hundred forty-two by the index minus one divided by the index yields this expansion. The mixed trace is real by cyclicity for Hermitian factors.",
+      "hypotheses": "Both states are density matrices. The index exceeds one and is at most two, so normalization and all three positive powers are defined.",
+      "nonvacuity": "The endpoint two supplies a value for every density pair, and the finite spectral theorem supplies the three matrix power witnesses.",
+      "quantifiers": "The definition gives a value for each ordered state pair and admissible real index. The later set binder imposes a strict lower and inclusive upper endpoint.",
+      "scope_and_credit": "Tóth and Pitrik supply the definition and bound in equations one hundred forty-two through one hundred forty-four. The scaled formula is their expression in expanded form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are permitted. The empty length is excluded by the unit weight sum. A one-term ensemble is available for pure pairs.",
+      "clause": "common-weight-costs",
+      "conclusion": "Each valid pair of ensembles contributes the sum of its weighted overlap deficits to the feasible cost set.",
+      "definitions": "The conjugate-linear first argument in the inner product and the outer-product projector give the pure-state overlap cost as one minus the squared modulus.",
+      "dependencies": "Equations eighteen and nineteen supply the marginals and Theorem Three supplies the squared overlap. The order of the vectors inside the overlap leaves its squared modulus unchanged.",
+      "hypotheses": "Both ensembles use the same nonnegative weights summing to one. Each vector has unit norm and the two weighted matrix sums are the specified marginals.",
+      "nonvacuity": "Pairing eigenvectors from decompositions of the two states with product weights yields a valid finite common-weight ensemble for any pair.",
+      "quantifiers": "The witness ranges over every natural length and every family of real weights and paired complex vectors indexed by that length.",
+      "scope_and_credit": "The finite common-weight ensemble encodes the authors’ separable coupling optimization and leaves the full finite-dimensional density domain in place.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite feasible cost is between zero and one by the unit norms and unit total weight. This includes coincident and orthogonal pure states.",
+      "clause": "attained-cost-minimum",
+      "conclusion": "The comparison uses the minimum of the overlap deficit. Maximizing the weighted squared overlaps and subtracting from one yields the same value.",
+      "definitions": "A least element is a feasible cost and bounds every feasible cost from below. The three named quantities in the manuscript are equivalent expressions for this cost.",
+      "dependencies": "Theorem Three and equation fifty-five give the overlap maximum. Equations sixty-three and one hundred twenty-three identify its deficit with twice the squared separable SWAP distance and the squared second-order Beatty–Stilck França distance.",
+      "hypotheses": "Feasible costs come from finite common-weight pure-state decompositions with both marginals fixed, as in the preceding definition.",
+      "nonvacuity": "The finite-dimensional convex hull of the compact set of pure projector pairs with their cost coordinate is compact. A nonempty fixed-marginal slice attains its minimum, with a finite ensemble by Carathéodory.",
+      "quantifiers": "For every pair of density matrices the existential witness names one shared real value and requires it to be a least element of the full overlap-cost set.",
+      "scope_and_credit": "The aliases identify the common right-hand side of the source bound. The Lean minimum uses the equivalent direct ensemble definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the interval with an open lower endpoint, a limiting value alone supplies no greatest element. The point at index two remains eligible.",
+      "clause": "attained-divergence-maximum",
+      "conclusion": "The left side of the equivalence states attainment of the optimized upper bound at the attained pure-state cost minimum.",
+      "definitions": "Greatest-element membership supplies an actual index above one and at most two. The order condition bounds the divergence at every index in that range.",
+      "dependencies": "Equation one hundred forty-three gives the bound at each index after scaling. Equation one hundred forty-four uses a maximum over the same index interval.",
+      "hypotheses": "Both states are density matrices. The source bound for every permitted index gives the upper comparison with the common pure-state cost.",
+      "nonvacuity": "Equal states attain value zero at every allowed index and give zero ensemble cost by matching the same eigenvectors. The condition therefore has witnesses.",
+      "quantifiers": "The shared real bound must be the least feasible cost and the greatest element of the scaled-divergence value set over every admissible real index.",
+      "scope_and_credit": "The authors ask for saturation conditions in the sentence following equation one hundred forty-four. This clause formalizes the explicit maximum in that equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical states are included in every allowed dimension and at any rank. The plane branch requires two orthonormal vectors and can include states whose individual ranges have dimension one.",
+      "clause": "proposed-equality-criterion",
+      "conclusion": "Both implications are required. Attainment entails identical states or the two conditions together, and either of those alternatives entails attainment.",
+      "definitions": "The traces are of the matrix squares and give the two purities. The sum of the two rank-one orthogonal projectors is the projection onto a complex plane.",
+      "dependencies": "The representation of a complex plane by an orthonormal pair and the Hermitian range criterion identify the Lean expression with the proposed manuscript classification.",
+      "hypotheses": "The plane is required only in the second branch, jointly with equal purity. Compressing each Hermitian state by its orthogonal projection fixes that state exactly when its range lies in the plane.",
+      "nonvacuity": "The identical-state alternative applies in dimension one and gives attainable examples in every dimension, including full-rank states.",
+      "quantifiers": "The equivalence holds over every admissible ordered pair. In the second branch the two orthogonal unit vectors are existentially quantified in the same ambient space.",
+      "scope_and_credit": "The implementation handoff proposes the biconditional as an answer to the authors’ question. The origin citation credits the authors for the inequality and the question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "442fd8110394bd49cbe5c115453ce49a5e4e26eee9f7c849a136dcc0af16237b",
+  "repository": "lean4human/L4H-20261212-005846-7865-TothPitrikTsallisBregmanBoundSaturation",
+  "reviewer_operation": "site-review-CaTviJVNYREc2iuRzeYe--uH3GnXl-Nwc0DJjJZWOAI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question immediately after equation one hundred forty-four asks for conditions of saturation. The frozen manuscript and Lean cover this optimized Tsallis branch with its complete domain, ordered divergence, common marginals, and equal attained extrema. The proposed biconditional is marked as a candidate answer, with both directions and separate credit. The other bounds discussed in the section have their own expressions and scope.",
+  "source_digest": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69",
+  "target_id": "proposition"
+}
