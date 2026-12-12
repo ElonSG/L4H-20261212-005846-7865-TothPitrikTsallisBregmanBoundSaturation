@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ be an integer and let $\\rho,\\sigma\\in M_d(\\mathbb C)$ be arbitrary positive semidefinite matrices of trace one.",
+      "id": "density-domain",
+      "lean_fragment": "∀ d : ℕ, 0 < d →\n    let Vec := Fin d → ℂ\n    let Mat := Matrix (Fin d) (Fin d) ℂ\n    let inner : Vec → Vec → ℂ := fun x y => ∑ i, star (x i) * y i\n    let projector : Vec → Mat := fun x i j => x i * star (x j)\n    let density : Mat → Prop := fun A => A.PosSemidef ∧ Matrix.trace A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the spectral calculus for the powers of these matrices, including the convention $0^a=0$ for $a>0$.",
+      "id": "spectral-powers",
+      "lean_fragment": "let spectralPower : Mat → ℝ → Mat → Prop := fun A q B =>\n      ∃ (basis : Fin d → Vec) (eigenvalues : Fin d → ℝ),\n        (∀ i j, inner (basis i) (basis j) = (if i = j then 1 else 0)) ∧\n        (∀ i, 0 ≤ eigenvalues i) ∧\n        A = (∑ i, (eigenvalues i : ℂ) • projector (basis i)) ∧\n        B = (∑ i, (Real.rpow (eigenvalues i) q : ℂ) • projector (basis i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $q$ with $1<q\\le 2$, put $f_q(x)=(x^q-x)/(q-1)$ and let $G_q$ be the normalized Tsallis Bregman divergence,\n$$\nG_q(\\rho,\\sigma)=\\frac{q-1}{q}H_{f_q}(\\rho,\\sigma)\n=\\frac{\\operatorname{Tr}(\\rho^q)}{q}\n +\\frac{q-1}{q}\\operatorname{Tr}(\\sigma^q)\n -\\operatorname{Tr}(\\rho\\sigma^{q-1}).\n$$",
+      "id": "normalized-tsallis",
+      "lean_fragment": "let scaledBregman : Mat → Mat → ℝ → ℝ → Prop := fun A B q value =>\n      ∃ (Aq Bq Bqm : Mat),\n        spectralPower A q Aq ∧ spectralPower B q Bq ∧\n        spectralPower B (q - 1) Bqm ∧\n        value = (Matrix.trace Aq).re / q + (q - 1) / q * (Matrix.trace Bq).re -\n          (Matrix.trace (A * Bqm)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the common-weight pure-state decompositions of $\\rho$ and $\\sigma$ to define\n$$\nK(\\rho,\\sigma)=\\min\\sum_{k=1}^{n} p_k\\bigl(1-|\\langle u_k,v_k\\rangle|^2\\bigr).\n$$\nThe minimum ranges over every finite length $n\\ge 1$, real weights $p_k\\ge 0$ with $\\sum_{k=1}^{n}p_k=1$, and unit vectors $u_k,v_k\\in\\mathbb C^d$ with\n$$\n\\rho=\\sum_{k=1}^{n}p_k u_k u_k^*,\\qquad\n\\sigma=\\sum_{k=1}^{n}p_k v_k v_k^*.\n$$",
+      "id": "common-weight-costs",
+      "lean_fragment": "let overlapCosts : Mat → Mat → Set ℝ := fun A B =>\n      { cost | ∃ (n : ℕ) (weights : Fin n → ℝ) (left right : Fin n → Vec),\n        (∀ k, 0 ≤ weights k) ∧\n        (∑ k, weights k) = 1 ∧\n        (∀ k, inner (left k) (left k) = 1) ∧\n        (∀ k, inner (right k) (right k) = 1) ∧\n        (∑ k, (weights k : ℂ) • projector (left k)) = A ∧\n        (∑ k, (weights k : ℂ) • projector (right k)) = B ∧\n        cost = ∑ k, weights k * (1 - Complex.normSq (inner (left k) (right k))) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper identifies this minimum with $1-F_{\\mathrm{S,sep}}(\\rho,\\sigma)$, $2D_{\\mathrm{S,sep}}(\\rho,\\sigma)^2$, and $D_{\\mathrm{BSF},2}(\\rho,\\sigma)^2$.",
+      "id": "attained-cost-minimum",
+      "lean_fragment": "∀ A B : Mat, density A → density B →\n      ((∃ bound : ℝ, IsLeast (overlapCosts A B) bound ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the pairs $(\\rho,\\sigma)$ for which the optimized bound in the paper's Equation One Hundred Forty-Four is attained. Here attainment means that the set\n$$\n\\{G_q(\\rho,\\sigma):1<q\\le 2\\}\n$$\nhas greatest element $K(\\rho,\\sigma)$.",
+      "id": "attained-divergence-maximum",
+      "lean_fragment": "((∃ bound : ℝ, IsLeast (overlapCosts A B) bound ∧\n          IsGreatest {value : ℝ | ∃ q : ℝ, 1 < q ∧ q ≤ 2 ∧ scaledBregman A B q value} bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following proposed characterization. Attainment holds if and only if $\\rho=\\sigma$, or there is a two-dimensional complex subspace $W\\subseteq\\mathbb C^d$ containing the ranges of both matrices and their purities agree, $\\operatorname{Tr}(\\rho^2)=\\operatorname{Tr}(\\sigma^2)$.",
+      "id": "proposed-equality-criterion",
+      "lean_fragment": "↔\n        (A = B ∨\n          (Matrix.trace (A * A)).re = (Matrix.trace (B * B)).re ∧\n          ∃ x y : Vec, inner x x = 1 ∧ inner y y = 1 ∧ inner x y = 0 ∧\n            let P := projector x + projector y\n            P * A * P = A ∧ P * B * P = B))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb22188abab0e12ffe1e2d8d72184c9e0322ee28",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for both directions of a proposed criterion. The states coincide, or their ranges lie in a common two-dimensional complex subspace and their purities agree. It requires the optimizing exponent to attain the bound.",
+      "credit": "Géza Tóth and József Pitrik proved the bound for each admissible exponent and asked when the bounds are saturated. The present implementation audit proposes the criterion involving common support and equal purity.",
+      "motivation": "Classifying equality tells when the strongest attained Tsallis Bregman lower bound recovers the minimum cost of a separable pure-state coupling.",
+      "statement": "Characterize the pairs $(\\rho,\\sigma)$ for which the optimized bound in the paper's Equation One Hundred Forty-Four is attained. Here attainment means that the set\n$$\n\\{G_q(\\rho,\\sigma):1<q\\le 2\\}\n$$\nhas greatest element $K(\\rho,\\sigma)$.\n\nProve or disprove the following proposed characterization. Attainment holds if and only if $\\rho=\\sigma$, or there is a two-dimensional complex subspace $W\\subseteq\\mathbb C^d$ containing the ranges of both matrices and their purities agree, $\\operatorname{Tr}(\\rho^2)=\\operatorname{Tr}(\\sigma^2)$.",
+      "title": "Equality in the Tóth–Pitrik bound for the optimized Tsallis Bregman divergence"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明或否证一个双向判据。两态相同，或者两态的像同在一个二维复子空间内且纯度相等。优化后的界须由允许范围内的实际指数达到。",
+      "credit": "Géza Tóth 与 József Pitrik 证明了各允许指数下的界，并提出取等条件问题。共同二维支撑与等纯度判据由本轮实现评审提出。",
+      "motivation": "判定何时取等，可以确定何时通过选取一个实际达到最优值的指数，用归一化 Tsallis Bregman 散度恢复可分纯态耦合的最小代价。",
+      "statement": "刻画论文第一百四十四式的优化界取等的状态对 $(\\rho,\\sigma)$。取等指集合\n$$\n\\{G_q(\\rho,\\sigma):1<q\\le 2\\}\n$$\n的最大元存在且等于 $K(\\rho,\\sigma)$。\n\n证明或否证以下拟议的刻画。取等当且仅当 $\\rho=\\sigma$，或存在一个二维复子空间 $W\\subseteq\\mathbb C^d$ 同时包含两个矩阵的像，且两态纯度相等，即 $\\operatorname{Tr}(\\rho^2)=\\operatorname{Tr}(\\sigma^2)$。",
+      "title": "Tóth 与 Pitrik 的优化 Tsallis Bregman 散度界何时取等"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005846-7865-TothPitrikTsallisBregmanBoundSaturation",
+  "review_scope": {
+    "boundary_cases": "The index two is included, the index one is open, and zero eigenvalues are allowed at positive powers. The diagonal branch covers dimension one and equal states of any rank.",
+    "correspondence": {
+      "conclusion": "The target tests both directions between equal attained extrema and the proposed criterion of identical states or common two-dimensional support with equal purity.",
+      "correspondence": "The two order predicates enforce membership and comparison in the cost and divergence sets. Purity uses the trace of each matrix square and the plane is the range of an orthogonal projection.",
+      "definitions": "The normalized divergence expands the trace expression on page fifteen. The ensemble minimum uses the common marginals and the separable SWAP fidelity from pages three and six.",
+      "hypotheses": "The dimension is arbitrary, finite and positive. Both complex states are positive semidefinite with unit trace. The real exponent exceeds one and is at most two.",
+      "reviewer": "site-review-CaTviJVNYREc2iuRzeYe--uH3GnXl-Nwc0DJjJZWOAI",
+      "scope": "The comparison is the optimized Tsallis case of the source question. The written maximum is interpreted as an attained value of the admissible exponent and the criterion is credited to the implementation handoff.",
+      "source_statement": "The independent branch is the equality question after equation one hundred forty-four on page sixteen of the sixth arXiv version by Tóth and Pitrik."
+    },
+    "dependencies": "The mathematical identifications use the finite-dimensional spectral theorem, the separable fidelity formula, and the authors’ pointwise Tsallis bound. The frozen Lean file imports Mathlib.",
+    "domains": "All positive finite dimensions and all density matrices on the same complex space are quantified. Ensembles have arbitrary finite size with real weights and admissible indices are real.",
+    "nonvacuity": "Common-weight decompositions exist by taking products of spectral weights. The compact convex hull of pure state pairs with their cost coordinate gives a cost minimizer. Identical states attain the divergence bound at zero.",
+    "preparer": "site-publication-bb22188abab0e12ffe1e2d8d72184c9e0322ee28",
+    "reviewer": "site-review-CaTviJVNYREc2iuRzeYe--uH3GnXl-Nwc0DJjJZWOAI",
+    "source_sha256": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69",
+    "target_digest": "e817ede3e3748dfd9cab8f49f6585d874fcb66c18aa4e2a80601e12e8c8e98c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Géza Tóth",
+      "József Pitrik"
+    ],
+    "locator": "Section Five, Further Directions, page sixteen, Equation One Hundred Forty-Four and the question immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Tóth and Pitrik established the bound for each admissible exponent and asked when the bounds are attained. The proposed support and purity criterion comes from the present implementation audit.",
+    "revision": "bb22188abab0e12ffe1e2d8d72184c9e0322ee28",
+    "sha256": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69"
+  },
+  "source_digest": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69",
+  "sources": {
+    "README.md": {
+      "sha256": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let Vec := Fin d → ℂ\n    let Mat := Matrix (Fin d) (Fin d) ℂ\n    let inner : Vec → Vec → ℂ := fun x y => ∑ i, star (x i) * y i\n    let projector : Vec → Mat := fun x i j => x i * star (x j)\n    let density : Mat → Prop := fun A => A.PosSemidef ∧ Matrix.trace A = 1\n    let spectralPower : Mat → ℝ → Mat → Prop := fun A q B =>\n      ∃ (basis : Fin d → Vec) (eigenvalues : Fin d → ℝ),\n        (∀ i j, inner (basis i) (basis j) = (if i = j then 1 else 0)) ∧\n        (∀ i, 0 ≤ eigenvalues i) ∧\n        A = (∑ i, (eigenvalues i : ℂ) • projector (basis i)) ∧\n        B = (∑ i, (Real.rpow (eigenvalues i) q : ℂ) • projector (basis i))\n    let scaledBregman : Mat → Mat → ℝ → ℝ → Prop := fun A B q value =>\n      ∃ (Aq Bq Bqm : Mat),\n        spectralPower A q Aq ∧ spectralPower B q Bq ∧\n        spectralPower B (q - 1) Bqm ∧\n        value = (Matrix.trace Aq).re / q + (q - 1) / q * (Matrix.trace Bq).re -\n          (Matrix.trace (A * Bqm)).re\n    let overlapCosts : Mat → Mat → Set ℝ := fun A B =>\n      { cost | ∃ (n : ℕ) (weights : Fin n → ℝ) (left right : Fin n → Vec),\n        (∀ k, 0 ≤ weights k) ∧\n        (∑ k, weights k) = 1 ∧\n        (∀ k, inner (left k) (left k) = 1) ∧\n        (∀ k, inner (right k) (right k) = 1) ∧\n        (∑ k, (weights k : ℂ) • projector (left k)) = A ∧\n        (∑ k, (weights k : ℂ) • projector (right k)) = B ∧\n        cost = ∑ k, weights k * (1 - Complex.normSq (inner (left k) (right k))) }\n    ∀ A B : Mat, density A → density B →\n      ((∃ bound : ℝ, IsLeast (overlapCosts A B) bound ∧\n          IsGreatest {value : ℝ | ∃ q : ℝ, 1 < q ∧ q ≤ 2 ∧ scaledBregman A B q value} bound) ↔\n        (A = B ∨\n          (Matrix.trace (A * A)).re = (Matrix.trace (B * B)).re ∧\n          ∃ x y : Vec, inner x x = 1 ∧ inner y y = 1 ∧ inner x y = 0 ∧\n            let P := projector x + projector y\n            P * A * P = A ∧ P * B * P = B))\n",
+    "state": "preparing",
+    "target_digest": "e817ede3e3748dfd9cab8f49f6585d874fcb66c18aa4e2a80601e12e8c8e98c8"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这一刻画确定了何时优化后的散度界与两个量子态的可分耦合代价相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The index two is included, the index one is open, and zero eigenvalues are allowed at positive powers. The diagonal branch covers dimension one and equal states of any rank.",
+        "correspondence": {
+          "conclusion": "The target tests both directions between equal attained extrema and the proposed criterion of identical states or common two-dimensional support with equal purity.",
+          "correspondence": "The two order predicates enforce membership and comparison in the cost and divergence sets. Purity uses the trace of each matrix square and the plane is the range of an orthogonal projection.",
+          "definitions": "The normalized divergence expands the trace expression on page fifteen. The ensemble minimum uses the common marginals and the separable SWAP fidelity from pages three and six.",
+          "hypotheses": "The dimension is arbitrary, finite and positive. Both complex states are positive semidefinite with unit trace. The real exponent exceeds one and is at most two.",
+          "reviewer": "site-review-CaTviJVNYREc2iuRzeYe--uH3GnXl-Nwc0DJjJZWOAI",
+          "scope": "The comparison is the optimized Tsallis case of the source question. The written maximum is interpreted as an attained value of the admissible exponent and the criterion is credited to the implementation handoff.",
+          "source_statement": "The independent branch is the equality question after equation one hundred forty-four on page sixteen of the sixth arXiv version by Tóth and Pitrik."
+        },
+        "dependencies": "The mathematical identifications use the finite-dimensional spectral theorem, the separable fidelity formula, and the authors’ pointwise Tsallis bound. The frozen Lean file imports Mathlib.",
+        "domains": "All positive finite dimensions and all density matrices on the same complex space are quantified. Ensembles have arbitrary finite size with real weights and admissible indices are real.",
+        "evidence": {
+          "audit_sha256": "162d0344789c7763127d69935a7ffb815c0b1fe56b89ee826a16a81d92147650",
+          "owner_pull_request": 1,
+          "proposal_sha256": "442fd8110394bd49cbe5c115453ce49a5e4e26eee9f7c849a136dcc0af16237b"
+        },
+        "nonvacuity": "Common-weight decompositions exist by taking products of spectral weights. The compact convex hull of pure state pairs with their cost coordinate gives a cost minimizer. Identical states attain the divergence bound at zero.",
+        "preparer": "site-publication-bb22188abab0e12ffe1e2d8d72184c9e0322ee28",
+        "reviewer": "site-review-CaTviJVNYREc2iuRzeYe--uH3GnXl-Nwc0DJjJZWOAI",
+        "source_sha256": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69",
+        "target_digest": "e817ede3e3748dfd9cab8f49f6585d874fcb66c18aa4e2a80601e12e8c8e98c8"
+      },
       "source": {
         "authors": [
           "Géza Tóth",
@@ -35,7 +59,7 @@
         "revision": "bb22188abab0e12ffe1e2d8d72184c9e0322ee28",
         "sha256": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e817ede3e3748dfd9cab8f49f6585d874fcb66c18aa4e2a80601e12e8c8e98c8"
     }
   }
