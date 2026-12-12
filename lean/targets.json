@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005846-7865-TothPitrikTsallisBregmanBoundSaturation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize the pairs $(\\rho,\\sigma)$ for which the optimized bound in the paper's Equation One Hundred Forty-Four is attained. Here attainment means that the set\n$$\n\\{G_q(\\rho,\\sigma):1<q\\le 2\\}\n$$\nhas greatest element $K(\\rho,\\sigma)$.\n\nProve or disprove the following proposed characterization. Attainment holds if and only if $\\rho=\\sigma$, or there is a two-dimensional complex subspace $W\\subseteq\\mathbb C^d$ containing the ranges of both matrices and their purities agree, $\\operatorname{Tr}(\\rho^2)=\\operatorname{Tr}(\\sigma^2)$.",
+          "title": "Equality in the Tóth–Pitrik bound for the optimized Tsallis Bregman divergence",
+          "value": "The classification determines when an optimized divergence bound agrees with the cost of a separable coupling of the two states."
+        },
+        "zh": {
+          "statement": "刻画论文第一百四十四式的优化界取等的状态对 $(\\rho,\\sigma)$。取等指集合\n$$\n\\{G_q(\\rho,\\sigma):1<q\\le 2\\}\n$$\n的最大元存在且等于 $K(\\rho,\\sigma)$。\n\n证明或否证以下拟议的刻画。取等当且仅当 $\\rho=\\sigma$，或存在一个二维复子空间 $W\\subseteq\\mathbb C^d$ 同时包含两个矩阵的像，且两态纯度相等，即 $\\operatorname{Tr}(\\rho^2)=\\operatorname{Tr}(\\sigma^2)$。",
+          "title": "Tóth 与 Pitrik 的优化 Tsallis Bregman 散度界何时取等",
+          "value": "这一刻画确定了何时优化后的散度界与两个量子态的可分耦合代价相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Géza Tóth",
+          "József Pitrik"
+        ],
+        "locator": "Section Five, Further Directions, page sixteen, Equation One Hundred Forty-Four and the question immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Tóth and Pitrik established the bound for each admissible exponent and asked when the bounds are attained. The proposed support and purity criterion comes from the present implementation audit.",
+        "revision": "bb22188abab0e12ffe1e2d8d72184c9e0322ee28",
+        "sha256": "d9aafd20056fa28171dc05fdd12639a0832c4d624397fb7100cf8b4c5e5aac69"
+      },
+      "state": "preparing",
+      "target_digest": "e817ede3e3748dfd9cab8f49f6585d874fcb66c18aa4e2a80601e12e8c8e98c8"
+    }
+  }
 }
