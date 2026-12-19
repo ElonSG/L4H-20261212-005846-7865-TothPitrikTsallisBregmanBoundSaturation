@@ -58,5 +58,4 @@ lemma resolvent_modes_energy (v u : ι → ι → ℂ) (e f : ι → ℝ) (s t :
   simp_rw [difference_mode_norm v u e f hv hu]
   rfl
 
-#print axioms resolvent_modes_energy
 end TsallisEquality

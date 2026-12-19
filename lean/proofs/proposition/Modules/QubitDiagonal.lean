@@ -73,5 +73,4 @@ theorem qubit_constant_ensemble (A B : Mat 2) (hA : density A) (hB : density B) 
   · intro k
     simpa only [hEA,hEB] using hXY k (by norm_num)
 
-#print axioms qubit_constant_ensemble
 end TsallisEquality

@@ -66,5 +66,4 @@ lemma qubit_swapped (A B : Mat 2) (hA : density A) (hB : density B) (hne : A≠B
   have hswap : b=1-a := by linarith
   exact ⟨a,z,ha0,ha1,haz,ha',by rw [hb',hswap]⟩
 
-#print axioms qubit_swapped
 end TsallisEquality

@@ -104,5 +104,4 @@ theorem orthonormal_pair_support (x y : ι → ℂ) (hx : inner x x = 1) (hy : i
   change R * (proj x - proj y) = proj x - proj y
   rw [mul_sub,proj_act R x hRx,proj_act R y hRy]
 
-#print axioms orthonormal_pair_support
 end TsallisEquality

@@ -60,6 +60,4 @@ lemma basisTransform_inj (U V : CMat (ι := ι)) (hUR : U*U.conjTranspose=1) (hV
     rw [hVR,Matrix.mul_one,← Matrix.mul_assoc U U.conjTranspose Z,hUR,Matrix.one_mul]
   simpa only [transform] using h'
 
-#print axioms shifted_modes
-#print axioms basisTransform_inj
 end TsallisEquality

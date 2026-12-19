@@ -65,5 +65,4 @@ theorem scalar_taylor {q a b : ℝ} (hq : 1 < q) (ha : 0 ≤ a) (hb : 0 ≤ b) :
   rw [← hap]
   ring
 
-#print axioms scalar_taylor
 end TsallisEquality

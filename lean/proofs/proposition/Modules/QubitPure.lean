@@ -73,6 +73,4 @@ lemma two_circle_points (R : ℝ) (z : ℂ) (hR : Complex.normSq z ≤ R) :
       ring
     rw [h,hc']; ring
 
-#print axioms qubit_pure
-#print axioms two_circle_points
 end TsallisEquality

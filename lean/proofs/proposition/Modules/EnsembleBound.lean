@@ -101,5 +101,4 @@ theorem ensemble_bound (w : Fin n → ℝ) (x y : Fin n → Fin d → ℂ)
     · intro he
       exact (quadratic_ensemble w x y hw hs hx hy hmatA hmatB hz).mp he.symm
 
-#print axioms ensemble_bound
 end TsallisEquality

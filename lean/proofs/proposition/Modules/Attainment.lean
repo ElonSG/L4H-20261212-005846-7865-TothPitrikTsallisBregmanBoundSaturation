@@ -69,7 +69,4 @@ lemma same_state_attainable (A : Mat d) (hA : density A) :
   intro k _
   rw [sub_self,sub_self]
 
-#print axioms attainment_necessary
-#print axioms attainable_of_constant_difference
-#print axioms same_state_attainable
 end TsallisEquality

@@ -88,6 +88,5 @@ lemma divergence_integral (P Q : SpectralState d) (q : ℝ) (hq : 1 < q) :
   rw [heq, intervalIntegral.integral_const_mul]
   ring
 
-#print axioms divergence_integral
 end SpectralState
 end TsallisEquality

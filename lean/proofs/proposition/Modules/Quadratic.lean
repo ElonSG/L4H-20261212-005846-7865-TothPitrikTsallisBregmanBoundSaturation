@@ -100,5 +100,4 @@ theorem pure_pair_equality (w : κ → ℝ) (x y : κ → ι → ℂ)
       (Matrix.trace (D * D)).re at h'
     linarith
 
-#print axioms pure_pair_equality
 end TsallisEquality

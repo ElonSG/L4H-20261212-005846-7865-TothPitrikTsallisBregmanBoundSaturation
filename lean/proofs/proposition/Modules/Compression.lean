@@ -90,5 +90,4 @@ theorem lift_ensemble (U : EmbeddingMat d) (hU : U.conjTranspose*U=1) (A B : Mat
   · intro k hk
     rw [← embed_proj,← embed_proj,← embed_sub,hd k hk,embed_sub]
 
-#print axioms lift_ensemble
 end TsallisEquality

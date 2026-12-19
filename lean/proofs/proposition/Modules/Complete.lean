@@ -45,5 +45,4 @@ theorem equality_characterization (A B : Mat d) (hA : density A) (hB : density B
     (∃ z, IsLeast (overlapCosts A B) z ∧ IsGreatest (values A B) z) ↔ characterization A B :=
   ⟨attainment_necessary A B hA hB,attainment_sufficient A B hA hB⟩
 
-#print axioms equality_characterization
 end TsallisEquality

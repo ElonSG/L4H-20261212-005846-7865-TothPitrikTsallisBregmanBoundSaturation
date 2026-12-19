@@ -73,6 +73,4 @@ lemma trace_two_spectral (v u : ι → ι → ℂ) (e f : ι → ℝ) :
   simp [smul_eq_mul,Complex.mul_re]
   ring
 
-#print axioms proj_sum_eq_one
-#print axioms trace_two_spectral
 end TsallisEquality

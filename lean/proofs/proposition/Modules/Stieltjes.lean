@@ -42,6 +42,4 @@ lemma stieltjes_identity {p x : ℝ} (hp : p ∈ Ioo 0 1) (hx : 0 < x) :
     x*x^(p-1) = (stieltjesConstant p)⁻¹ * (x * ∫ t in Ioi 0, stieltjesKernel p x t) := h
     _ = _ := by ring
 
-#print axioms stieltjes_identity
-#print axioms stieltjes_integrable
 end TsallisEquality

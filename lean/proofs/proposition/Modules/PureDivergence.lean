@@ -51,6 +51,5 @@ lemma quadratic_divergence (P Q : SpectralState d) :
     divergence 2 P Q=(Matrix.trace ((P.mat-Q.mat)*(P.mat-Q.mat))).re/2 :=
   quadratic_value (divergence_is_scaled 2 P Q)
 
-#print axioms pure_divergence
 end SpectralState
 end TsallisEquality

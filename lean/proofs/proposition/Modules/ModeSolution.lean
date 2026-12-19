@@ -106,7 +106,4 @@ lemma shifted_positive (U V : CMat (ι := ι)) (e f : ι → ℝ) (s u : ℝ) (X
     lt_of_lt_of_le hp (Finset.single_le_sum (fun j _ => hn i j) (Finset.mem_univ j))
   exact lt_of_lt_of_le hi (Finset.single_le_sum (fun i _ => Finset.sum_nonneg (fun j _ => hn i j)) (Finset.mem_univ i))
 
-#print axioms modeSolution_solves
-#print axioms shifted_positive
-#print axioms modeSolution_energy
 end TsallisEquality

@@ -52,6 +52,4 @@ lemma trace_difference (A B : Matrix ι ι ℂ) :
   simp only [Complex.sub_re]
   ring
 
-#print axioms square_spectral
-#print axioms trace_difference
 end TsallisEquality

@@ -94,5 +94,4 @@ theorem resolvent_gap (w : κ → ℝ) (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, w 
 
 end SpectralState
 
-#print axioms SpectralState.resolvent_gap
 end TsallisEquality

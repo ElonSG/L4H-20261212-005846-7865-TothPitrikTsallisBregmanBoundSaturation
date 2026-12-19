@@ -70,6 +70,5 @@ theorem divergence_gap (w : κ → ℝ) (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, w
   have hK := (mul_eq_zero.mp hpoint).resolve_left (ne_of_gt (sub_pos.mpr ht.2))
   exact (powerKernel_gap w hw hsum P Q a b hP hQ p t hp ht).2 hK s hs
 
-#print axioms divergence_gap
 end SpectralState
 end TsallisEquality

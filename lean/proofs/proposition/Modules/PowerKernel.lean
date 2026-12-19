@@ -69,6 +69,5 @@ lemma powerKernel_integral (P Q : SpectralState d) (p t : ℝ) (hp : p ∈ Ioo 0
   simp_rw [integral_finset_sum _ (fun j _ => mode_integrable p (P.e _) (Q.e j) t _ hp (P.nonneg _) (Q.nonneg j) ht)]
   simp_rw [Finset.mul_sum]
 
-#print axioms powerKernel_integral
 end SpectralState
 end TsallisEquality

@@ -61,5 +61,4 @@ theorem common_support_of_constant_difference (w : κ → ℝ) (x y : κ → ι 
     simpa [Matrix.conjTranspose_mul,hRH,hBH] using hh
   exact Or.inr ⟨x k,z,hx k,hzz,hxz,by change R*A*R=A ∧ R*B*R=B; rw [hRA,hRB,hAR,hBR]; exact ⟨rfl,rfl⟩⟩
 
-#print axioms common_support_of_constant_difference
 end TsallisEquality

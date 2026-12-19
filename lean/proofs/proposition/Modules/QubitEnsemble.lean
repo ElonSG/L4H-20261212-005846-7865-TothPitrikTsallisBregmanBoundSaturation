@@ -45,5 +45,4 @@ theorem swapped_ensemble (a : ℝ) (z : ℂ) (ha : 0 ≤ a) (ha' : a≤1)
       rw [hxmm,hymm]
       exact qubit_diff a (z-w) z
 
-#print axioms swapped_ensemble
 end TsallisEquality

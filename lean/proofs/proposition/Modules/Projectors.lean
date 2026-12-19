@@ -67,6 +67,4 @@ lemma hermitian_trace_sq (A : Matrix ι ι ℂ) (h : A.conjTranspose = A) :
   rw [← hij]
   exact congrArg Complex.re (Complex.mul_conj _)
 
-#print axioms difference_trace
-#print axioms hermitian_trace_sq
 end TsallisEquality

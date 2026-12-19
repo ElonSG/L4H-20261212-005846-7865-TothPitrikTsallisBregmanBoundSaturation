@@ -85,6 +85,4 @@ lemma hsInner_basis_invariant (U V X Y : Matrix ι ι ℂ)
     conv_lhs => rw [← Matrix.mul_assoc U U.conjTranspose (Y*V),hU,Matrix.one_mul]
   rw [h,Matrix.trace_mul_cycle,← Matrix.mul_assoc,hV,Matrix.one_mul]
 
-#print axioms hsInner_basis_invariant
-#print axioms hsInner_self_eq_zero
 end TsallisEquality

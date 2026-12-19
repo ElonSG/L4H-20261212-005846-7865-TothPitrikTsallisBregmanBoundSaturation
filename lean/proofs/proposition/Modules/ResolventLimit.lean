@@ -70,6 +70,5 @@ theorem divergence_equality_quadratic (w : κ → ℝ) (hw : ∀ k, 0 ≤ w k) (
   intro s hs
   exact (divergence_gap w hw hsum P Q a b hP hQ q hq).2 (sub_eq_zero.mpr he) s (1/2) hs (by norm_num)
 
-#print axioms divergence_equality_quadratic
 end SpectralState
 end TsallisEquality

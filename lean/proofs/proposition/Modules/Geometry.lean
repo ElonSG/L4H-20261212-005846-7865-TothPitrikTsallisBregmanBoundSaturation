@@ -34,5 +34,4 @@ lemma equal_purities_of_constant_difference (w : κ → ℝ) (x y : κ → ι �
     Matrix.trace_mul_comm B A] at h
   linear_combination h
 
-#print axioms equal_purities_of_constant_difference
 end TsallisEquality

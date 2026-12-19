@@ -82,5 +82,4 @@ theorem spectral_bregman_formula {A B : Mat d} {q value : ℝ} (h : scaledBregma
   rw [hval,haq,hbq,hbqm,hpow,ha]
   exact trace_bregman_modes v u e f q hv hu
 
-#print axioms spectral_bregman_formula
 end TsallisEquality

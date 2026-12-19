@@ -83,6 +83,4 @@ theorem vector_variance_eq_iff (w : ι → ℝ) (a : ι → j → ℝ)
     · rw [hh k hh0]
       simp [energy]
 
-#print axioms real_variance_eq_iff
-#print axioms vector_variance_eq_iff
 end TsallisEquality

@@ -68,6 +68,4 @@ lemma divergence_eq_scaled (q : ℝ) (P Q : SpectralState d) (z : ℝ)
 
 end SpectralState
 
-#print axioms SpectralState.ofPSD_mat
-#print axioms SpectralState.divergence_eq_scaled
 end TsallisEquality

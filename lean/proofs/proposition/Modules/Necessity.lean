@@ -23,5 +23,4 @@ theorem quadratic_saturation_necessary {A B : Mat d} (w : Fin n → ℝ)
   · exact Or.inl h
   · exact Or.inr ⟨congrArg Complex.re (equal_purities_of_constant_difference w x y hw hx hy A B ha hb hd), h⟩
 
-#print axioms quadratic_saturation_necessary
 end TsallisEquality

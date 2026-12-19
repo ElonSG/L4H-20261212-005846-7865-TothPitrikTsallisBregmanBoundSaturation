@@ -73,5 +73,4 @@ lemma supported_by_difference (x y : ι → ℂ) (hx : inner x x = 1) (hy : inne
     rw [← Matrix.mul_smul, ← h, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hR, h]
   apply (smul_right_injective _ hc) hh
 
-#print axioms supported_by_difference
 end TsallisEquality

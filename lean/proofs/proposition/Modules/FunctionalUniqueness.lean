@@ -52,5 +52,4 @@ lemma spectral_functions_unique (v u : ι → ι → ℂ) (e f : ι → ℝ)
     _ = V * ((V.conjTranspose*U) * Matrix.diagonal (fun k => F (f k))) * U.conjTranspose := by rw [hF]
     _ = _ := by simp only [← Matrix.mul_assoc,hVR,Matrix.one_mul]
 
-#print axioms spectral_functions_unique
 end TsallisEquality

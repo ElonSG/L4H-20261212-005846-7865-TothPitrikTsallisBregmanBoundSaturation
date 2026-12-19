@@ -74,5 +74,4 @@ theorem shifted_ensemble_gap (w : κ → ℝ) (hw : ∑ k, w k = 1)
   rw [hsym]
   ring
 
-#print axioms shifted_ensemble_gap
 end TsallisEquality

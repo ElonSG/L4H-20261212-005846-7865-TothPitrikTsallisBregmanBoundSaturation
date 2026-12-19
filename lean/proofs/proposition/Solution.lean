@@ -10,4 +10,3 @@ theorem wishpool_solution : wishpool_target_prop := by
   intro A B hA hB
   exact TsallisEquality.equality_characterization A B hA hB
 
-#print axioms wishpool_solution

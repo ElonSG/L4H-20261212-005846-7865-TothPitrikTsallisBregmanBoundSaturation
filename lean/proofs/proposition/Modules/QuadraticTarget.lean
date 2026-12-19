@@ -53,5 +53,4 @@ theorem quadratic_ensemble {A B : Mat d} (w : Fin n → ℝ) (x y : Fin n → Fi
   rw [quadratic_value hz]
   exact h
 
-#print axioms quadratic_ensemble
 end TsallisEquality

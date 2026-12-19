@@ -72,6 +72,5 @@ theorem powerKernel_gap (w : κ → ℝ) (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, 
   change s^(p-1)*((∑ k, w k*resolvent (a k) (b k) s t)-resolvent P Q s t)=0 at hpoint
   exact (mul_eq_zero.mp hpoint).resolve_left (ne_of_gt (rpow_pos_of_pos hs _))
 
-#print axioms powerKernel_gap
 end SpectralState
 end TsallisEquality
